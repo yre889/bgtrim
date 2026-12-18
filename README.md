@@ -73,16 +73,15 @@
 
 ## 使用
 
-**直接运行**：下载 Release 里的 `bgtrim.exe`（或自行编译），双击即可。
-
-**编译**：
+**编译运行**：
 
 ```powershell
 cargo build --release
-# 产物：target\release\bgtrim.exe，约 3.1 MB
+.\target\release\bgtrim.exe
+# 产物：target\release\bgtrim.exe，约 3.1 MB，绿色单文件，可复制到任意位置
 ```
 
-要求 Rust 1.80+ 与 MSVC 工具链（Visual Studio Build Tools）。依赖仅 `eframe`（GUI）+ `tray-icon`（托盘）+ `windows-sys`（Win32 直调），首次编译会拉取 crates。
+要求 Rust 1.80+ 与 MSVC 工具链（Visual Studio Build Tools）。依赖仅 `eframe`（GUI）+ `tray-icon`（托盘）+ `windows-sys`（Win32 直调），首次编译会拉取 crates 并自动生成 `Cargo.lock`。
 
 **权限**：普通权限能处理自己账户下的进程；服务宿主、管理员启动的程序会打不开（日志显示「权限不足」），右键「以管理员身份运行」即可。
 
